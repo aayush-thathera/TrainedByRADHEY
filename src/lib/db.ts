@@ -11,6 +11,9 @@ g.__mongo = cache;
 
 async function client() {
   if (cache.client) return cache.client;
+  // On Vercel there is no local MongoDB — fail fast so pages render from seed content instead of
+  // waiting for a connection timeout on every request.
+  if (!process.env.MONGODB_URI && process.env.VERCEL) throw new Error("MONGODB_URI is not set.");
   if (!cache.promise) {
     cache.promise = new MongoClient(uri, { maxPoolSize: 10, serverSelectionTimeoutMS: 6000 }).connect();
   }
