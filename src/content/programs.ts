@@ -30,7 +30,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "youth-fitness",
     category: "youth",
     name: "Youth Athletic Development",
-    animal: "eagle",
+    athlete: "jump",
     tagline: "Build strong foundations.",
     headline: "Strong foundations for a lifetime of movement.",
     summary:
@@ -137,7 +137,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "weight-loss",
     category: "adult",
     name: "Weight Loss",
-    animal: "tiger",
+    athlete: "sprint",
     tagline: "Lean. Fast. Unstoppable.",
     headline: "Lose fat. Keep your strength. Own the process.",
     summary:
@@ -227,7 +227,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "weight-gain",
     category: "adult",
     name: "Weight Gain",
-    animal: "bull",
+    athlete: "deadlift",
     tagline: "Build size the right way.",
     headline: "Gain healthy weight. Build real muscle.",
     summary:
@@ -316,7 +316,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "muscle-building",
     category: "adult",
     name: "Muscle Building",
-    animal: "gorilla",
+    athlete: "physique",
     tagline: "Sculpt. Grow. Dominate.",
     headline: "Build muscle with intent — not guesswork.",
     summary:
@@ -395,7 +395,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "weight-lifting",
     category: "adult",
     name: "Weight Lifting",
-    animal: "bull",
+    athlete: "deadlift",
     tagline: "Move serious iron. Safely.",
     headline: "Master the lifts. Build real power.",
     summary:
@@ -480,7 +480,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "strength-training",
     category: "adult",
     name: "Strength Training",
-    animal: "gorilla",
+    athlete: "physique",
     tagline: "Stronger in everything you do.",
     headline: "Become strong. Stay strong.",
     summary:
@@ -550,7 +550,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "hyrox-training",
     category: "adult",
     name: "HYROX Training",
-    animal: "wolf",
+    athlete: "hybrid",
     tagline: "Run. Push. Pull. Repeat.",
     headline: "Built for the race. Forged for the finish line.",
     summary:
@@ -640,7 +640,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "personal-training",
     category: "adult",
     name: "Personal Training",
-    animal: "lion",
+    athlete: "overhead",
     tagline: "Your coach. Your plan. Your pace.",
     headline: "One coach. One mission. You.",
     summary:
@@ -709,7 +709,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "functional-fitness",
     category: "adult",
     name: "Functional Fitness",
-    animal: "tiger",
+    athlete: "sprint",
     tagline: "Fit for anything.",
     headline: "Strength, speed and stamina — for real life.",
     summary:
@@ -776,7 +776,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "endurance-training",
     category: "adult",
     name: "Endurance Training",
-    animal: "wolf",
+    athlete: "hybrid",
     tagline: "Go further. Go longer.",
     headline: "Build an engine that never quits.",
     summary:
@@ -842,7 +842,7 @@ export const PROGRAM_SEED: Seed[] = [
     slug: "mobility-flexibility",
     category: "adult",
     name: "Mobility & Flexibility",
-    animal: "eagle",
+    athlete: "jump",
     tagline: "Move freely. Move well.",
     headline: "Unlock range. Own every position.",
     summary:

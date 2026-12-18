@@ -7,7 +7,7 @@ import type { Stat } from "@/lib/types";
  */
 export function Stats({ stats }: { stats: (Stat & { display?: string })[] }) {
   return (
-    <section aria-label="By the numbers" data-beast="none" className="relative border-y border-white/[0.07] bg-coal/80 backdrop-blur-sm">
+    <section aria-label="By the numbers" data-athlete="none" className="relative border-y border-white/[0.07] bg-coal/80 backdrop-blur-sm">
       <div className="container-x grid grid-cols-2 lg:grid-cols-4">
         {stats.map((s, i) => (
           <Reveal

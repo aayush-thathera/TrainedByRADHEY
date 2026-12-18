@@ -29,7 +29,7 @@ export async function saveImage(file: File): Promise<{ url: string } | { error: 
   if (cloudinaryEnabled()) {
     const cloud = process.env.CLOUDINARY_CLOUD_NAME!;
     const timestamp = Math.floor(Date.now() / 1000).toString();
-    const folder = "beastforge";
+    const folder = "trainedbyradhey";
     const signature = createHash("sha1").update(`folder=${folder}&timestamp=${timestamp}${process.env.CLOUDINARY_API_SECRET}`).digest("hex");
     const form = new FormData();
     form.append("file", new Blob([buf]), `upload.${ext}`);

@@ -1,6 +1,6 @@
 "use client";
 
-import { ANIMALS, ANIMAL_ORDER } from "@/config/beasts";
+import { ATHLETES, ATHLETE_ORDER } from "@/config/athletes";
 import type { PlanTier, Program, SiteSettings, Testimonial, Trainer, Transformation } from "@/lib/types";
 import { planSchema, programSchema, settingsSchema, testimonialSchema, trainerSchema, transformationSchema } from "@/lib/validators";
 import { EntityForm, type FieldDef, type SimpleField } from "./EntityForm";
@@ -21,7 +21,7 @@ const PROGRAM_FIELDS: FieldDef[] = [
   { kind: "text", name: "name", label: "Program name", half: true },
   { kind: "text", name: "slug", label: "URL slug", half: true, hint: "/programs/<slug> — lowercase, hyphens" },
   { kind: "select", name: "category", label: "Category", half: true, options: [{ value: "adult", label: "Adult (18+)" }, { value: "youth", label: "Youth (10–18)" }] },
-  { kind: "select", name: "animal", label: "3D animal", half: true, options: ANIMAL_ORDER.map((a) => ({ value: a, label: `${ANIMALS[a].name} — ${ANIMALS[a].trait}` })) },
+  { kind: "select", name: "athlete", label: "3D athlete", half: true, options: ATHLETE_ORDER.map((a) => ({ value: a, label: `${ATHLETES[a].name} — ${ATHLETES[a].trait}` })) },
   { kind: "text", name: "tagline", label: "Tagline", half: true },
   { kind: "text", name: "headline", label: "Powerful headline", half: true },
   { kind: "textarea", name: "summary", label: "Short summary", rows: 2 },
@@ -79,7 +79,7 @@ export const BLANK_PROGRAM: Omit<Program, "_id"> = {
   slug: "",
   category: "adult",
   name: "",
-  animal: "gorilla",
+  athlete: "physique",
   tagline: "",
   headline: "",
   summary: "",

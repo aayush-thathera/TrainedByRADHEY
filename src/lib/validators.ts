@@ -1,7 +1,7 @@
 /** Zod schemas shared by client forms and API routes. */
 import { z } from "zod";
 
-const ANIMALS = ["gorilla", "lion", "tiger", "wolf", "eagle", "bull"] as const;
+const ATHLETE_KINDS = ["physique", "overhead", "sprint", "hybrid", "jump", "deadlift"] as const;
 const STATUSES = ["new", "contacted", "scheduled", "completed", "cancelled"] as const;
 
 export const phoneField = z
@@ -122,7 +122,7 @@ export const programSchema = z.object({
   slug: z.string().trim().toLowerCase().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and hyphens"),
   category: z.enum(["youth", "adult"]),
   name: z.string().trim().min(2).max(80),
-  animal: z.enum(ANIMALS),
+  athlete: z.enum(ATHLETE_KINDS),
   tagline: text(120),
   headline: text(160),
   summary: text(500),

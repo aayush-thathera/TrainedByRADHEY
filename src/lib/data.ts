@@ -5,6 +5,7 @@ import { WHATSAPP_NUMBER } from "@/config/site";
 import { PLAN_SEED } from "@/content/plans";
 import { PROGRAM_SEED } from "@/content/programs";
 import { SETTINGS_SEED, TRAINER_SEED } from "@/content/site";
+import { athleteOf } from "@/config/athletes";
 import { findMany, findOne, getDb, newId, now } from "./db";
 import type { PlanTier, Program, SiteSettings, Testimonial, Trainer, Transformation, User } from "./types";
 
@@ -30,7 +31,18 @@ async function runSeed() {
     await db
       .collection<Trainer>("trainer")
       .updateOne({ _id: "trainer" }, { $setOnInsert: { ...TRAINER_SEED, updatedAt: ts } }, { upsert: true });
-    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 1 } }, { upsert: true });
+    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 2 } }, { upsert: true });
+  } else if ((done.version ?? 1) < 2) {
+    // v2: BEASTFORGE → TrainedByRADHEY, animals → athletes (only replaces untouched defaults)
+    const settings = db.collection<SiteSettings>("settings");
+    await settings.updateOne({ _id: "site", brandName: "BEASTFORGE" }, { $set: { brandName: SETTINGS_SEED.brandName } });
+    await settings.updateOne({ _id: "site", "hero.line2": "inner beast." }, { $set: { "hero.line2": SETTINGS_SEED.hero.line2 } });
+    await settings.updateOne({ _id: "site", "seo.title": { $regex: "^BEASTFORGE" } }, { $set: { "seo.title": SETTINGS_SEED.seo.title } });
+    const programs = db.collection<Program & { animal?: string }>("programs");
+    for (const p of await programs.find({ athlete: { $exists: false } }).toArray()) {
+      await programs.updateOne({ _id: p._id }, { $set: { athlete: athleteOf(p) }, $unset: { animal: "" } });
+    }
+    await meta.updateOne({ _id: "seed" }, { $set: { version: 2 } });
   }
 
   // Bootstrap the first admin from env (only when no admin exists yet).
@@ -125,7 +137,7 @@ export const getPrograms = cache(
       "programs",
       async () => {
         await ensureSeed();
-        return findMany<Program>("programs", includeDrafts ? {} : { published: true }, { sort: { order: 1 } });
+        return (await findMany<Program>("programs", includeDrafts ? {} : { published: true }, { sort: { order: 1 } })).map((p) => ({ ...p, athlete: athleteOf(p) }));
       },
       seedPrograms,
     ),
@@ -137,7 +149,8 @@ export const getProgram = cache(
       "program",
       async () => {
         await ensureSeed();
-        return findOne<Program>("programs", { slug, published: true });
+        const p = await findOne<Program>("programs", { slug, published: true });
+        return p ? { ...p, athlete: athleteOf(p) } : null;
       },
       () => seedPrograms().find((p) => p.slug === slug) ?? null,
     ),

@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ANIMALS } from "@/config/beasts";
+import { ATHLETES } from "@/config/athletes";
 import { cn } from "@/lib/format";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, ChevronDown, ClawMark, Close, Menu } from "@/components/ui/icons";
@@ -12,6 +12,7 @@ import { getLenis } from "./SmoothScroll";
 import { useSite } from "./SiteProvider";
 
 const LINKS = [
+  { href: "/body-workout", label: "Body Workout" },
   { href: "/programs/hyrox-training", label: "HYROX" },
   { href: "/programs/youth-fitness", label: "Youth" },
   { href: "/pricing", label: "Pricing" },
@@ -113,7 +114,7 @@ export function Header() {
                 href={l.href}
                 className={cn(
                   "px-4 py-2 text-[0.78rem] font-bold uppercase tracking-[0.16em] transition-colors hover:text-ember",
-                  pathname === l.href && "text-ember",
+                  (pathname === l.href || pathname.startsWith(`${l.href}/`)) && "text-ember",
                 )}
               >
                 {l.label}
@@ -145,7 +146,7 @@ export function Header() {
                                 <span className="font-display text-sm font-bold text-mute">{String(i + 1).padStart(2, "0")}</span>
                                 <span className="font-display text-2xl font-bold uppercase tracking-wide transition-colors group-hover:text-ember">{p.name}</span>
                               </span>
-                              <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-mute">{ANIMALS[p.animal].name}</span>
+                              <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-mute">{ATHLETES[p.athlete].name}</span>
                             </Link>
                           </li>
                         ))}

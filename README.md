@@ -1,4 +1,4 @@
-# BEASTFORGE — Premium 3D Fitness & Athletic Performance Platform
+# TrainedByRADHEY — Premium 3D Fitness & Athletic Performance Platform
 
 A complete fitness platform: a cinematic 3D marketing site, 11 program detail pages with their own pricing, booking and youth parent-enquiry flows, WhatsApp integration, Razorpay payments, a member dashboard and an admin dashboard.
 

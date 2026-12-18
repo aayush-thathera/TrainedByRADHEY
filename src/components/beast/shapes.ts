@@ -3,14 +3,14 @@
  *
  * Two sources:
  *  1. A GLB model (if configured in config/beasts.ts) — its surface is sampled with MeshSurfaceSampler.
- *  2. A procedural sculpture: the animal glyph (or a hand-built silhouette) is rasterised, a distance field is computed over its
+ *  2. A procedural sculpture: a glyph or painted silhouette is rasterised, a distance field is computed over its
  *     silhouette and the silhouette is "inflated" into a closed 3D volume (front + back surface),
  *     with tonal relief from the glyph's luminance and a rim term for cinematic edge lighting.
  *
  * Every shape is normalised to fit a [-1, 1] box so the scene can scale it to the viewport.
  */
 
-import type { SilhouettePainter } from "./silhouettes";
+type SilhouettePainter = (ctx: CanvasRenderingContext2D, size: number) => void;
 
 export interface BeastShape {
   positions: Float32Array; // xyz

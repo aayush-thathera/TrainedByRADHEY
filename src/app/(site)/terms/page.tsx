@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Terms of Service", alternates: { can
 export default async function TermsPage() {
   const s = await getSettings();
   return (
-    <article data-beast="none" className="relative bg-ink/90 py-20 lg:py-28">
+    <article data-athlete="none" className="relative bg-ink/90 py-20 lg:py-28">
       <div className="container-x max-w-3xl">
         <p className="eyebrow">Legal</p>
         <h1 className="display mt-4 text-6xl">Terms of service</h1>

@@ -1,20 +1,20 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import type { Animal } from "@/lib/types";
+import type { AthleteKind } from "@/lib/types";
 
 export type BeastPos = "hero" | "left" | "right" | "center";
 
 export interface BeastState {
-  animal: Animal;
+  athlete: AthleteKind;
   pos: BeastPos;
   intensity: number;
-  /** Temporary override (e.g. hovering an animal in the pantheon). */
-  hover: Animal | null;
+  /** Temporary override (e.g. hovering an athlete card). */
+  hover: AthleteKind | null;
   ready: boolean;
 }
 
-const initial: BeastState = { animal: "gorilla", pos: "hero", intensity: 1, hover: null, ready: false };
+const initial: BeastState = { athlete: "physique", pos: "hero", intensity: 1, hover: null, ready: false };
 let state: BeastState = initial;
 const listeners = new Set<() => void>();
 

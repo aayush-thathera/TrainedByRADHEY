@@ -8,7 +8,7 @@ export default async function PrivacyPage() {
   const s = await getSettings();
   const contact = s.contact.email || "our WhatsApp line";
   return (
-    <article data-beast="none" className="relative bg-ink/90 py-20 lg:py-28">
+    <article data-athlete="none" className="relative bg-ink/90 py-20 lg:py-28">
       <div className="container-x max-w-3xl">
         <p className="eyebrow">Legal</p>
         <h1 className="display mt-4 text-6xl">Privacy notice</h1>

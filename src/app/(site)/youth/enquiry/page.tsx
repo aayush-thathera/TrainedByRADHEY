@@ -21,7 +21,7 @@ const COMMITMENTS = [
 
 export default function YouthEnquiryPage() {
   return (
-    <section data-beast="eagle" data-beast-pos="left" data-beast-intensity="0.35" className="relative pt-16 pb-28 lg:pt-24">
+    <section data-athlete="jump" data-athlete-pos="left" data-athlete-intensity="0.35" className="relative pt-16 pb-28 lg:pt-24">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <SectionLabel>Youth · Ages 10–18</SectionLabel>

@@ -2,15 +2,15 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
-import type { Animal } from "@/lib/types";
+import type { AthleteKind } from "@/lib/types";
 import { beastStore, type BeastPos } from "./store";
 
 /**
- * Watches elements marked with `data-beast` and hands the 3D layer its cue:
+ * Watches elements marked with `data-athlete` and hands the 3D layer its cue:
  * whichever marked element contains the viewport's centre line (the innermost one wins)
- * decides the animal, its placement and its intensity.
+ * decides the athlete, its placement and its intensity.
  *
- *   <section data-beast="lion" data-beast-pos="left" data-beast-intensity="0.6">
+ *   <section data-athlete="overhead" data-athlete-pos="left" data-athlete-intensity="0.6">
  */
 export function BeastDirector() {
   const pathname = usePathname();
@@ -22,7 +22,7 @@ export function BeastDirector() {
       const mid = window.innerHeight * 0.5;
       let best: HTMLElement | null = null;
       let bestH = Infinity;
-      document.querySelectorAll<HTMLElement>("[data-beast]").forEach((el) => {
+      document.querySelectorAll<HTMLElement>("[data-athlete]").forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.top <= mid && r.bottom >= mid && r.height < bestH) {
           best = el;
@@ -31,13 +31,13 @@ export function BeastDirector() {
       });
       if (best) {
         const el = best as HTMLElement;
-        const animal = el.dataset.beast as Animal | "none";
-        if (animal === "none") beastStore.set({ intensity: 0 });
+        const kind = el.dataset.athlete as AthleteKind | "none";
+        if (kind === "none") beastStore.set({ intensity: 0 });
         else
           beastStore.set({
-            animal,
-            pos: (el.dataset.beastPos as BeastPos) || "right",
-            intensity: el.dataset.beastIntensity ? Number(el.dataset.beastIntensity) : 1,
+            athlete: kind,
+            pos: (el.dataset.athletePos as BeastPos) || "right",
+            intensity: el.dataset.athleteIntensity ? Number(el.dataset.athleteIntensity) : 1,
           });
       } else beastStore.set({ intensity: 0 });
     };

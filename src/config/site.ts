@@ -16,9 +16,9 @@ export const WHATSAPP_NUMBER = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "91772
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, "");
 
 export const BRAND = {
-  name: "BEASTFORGE",
+  name: "TrainedByRADHEY",
   tagline: "Athletic Performance Coaching",
-  shortName: "BeastForge",
+  shortName: "TrainedByRADHEY",
   locale: "en_IN",
   currency: "INR",
 };

@@ -4,7 +4,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { ANIMALS } from "@/config/beasts";
+import { ATHLETES } from "@/config/athletes";
 import { beastStore } from "@/components/beast/store";
 import { useSite } from "@/components/site/SiteProvider";
 import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/icons";
@@ -12,7 +12,7 @@ import { SectionLabel } from "@/components/ui/motion";
 import { waHref } from "@/lib/whatsapp";
 import type { Program } from "@/lib/types";
 
-type Card = Pick<Program, "slug" | "name" | "animal" | "tagline" | "summary" | "frequency" | "level" | "whatsappMessage">;
+type Card = Pick<Program, "slug" | "name" | "athlete" | "tagline" | "summary" | "frequency" | "level" | "whatsappMessage">;
 
 export function ProgramRail({ programs }: { programs: Card[] }) {
   const section = useRef<HTMLElement>(null);
@@ -50,7 +50,7 @@ export function ProgramRail({ programs }: { programs: Card[] }) {
   }, [programs.length]);
 
   return (
-    <section ref={section} id="programs" data-beast="tiger" data-beast-pos="center" data-beast-intensity="0.45" className="relative overflow-hidden py-20 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
+    <section ref={section} id="programs" data-athlete="sprint" data-athlete-pos="center" data-athlete-intensity="0.45" className="relative overflow-hidden py-20 lg:flex lg:h-svh lg:flex-col lg:justify-center lg:py-0">
       <div className="container-x mb-10 flex flex-col justify-between gap-6 lg:mb-12 lg:flex-row lg:items-end">
         <div>
           <SectionLabel index="03">Adult programs · 18+</SectionLabel>
@@ -71,7 +71,7 @@ export function ProgramRail({ programs }: { programs: Card[] }) {
           {programs.map((p, i) => (
             <article
               key={p.slug}
-              onPointerEnter={() => beastStore.set({ hover: p.animal })}
+              onPointerEnter={() => beastStore.set({ hover: p.athlete })}
               onPointerLeave={() => beastStore.set({ hover: null })}
               className="group relative flex h-[470px] w-[82vw] max-w-[400px] shrink-0 snap-start flex-col justify-between overflow-hidden border border-white/10 bg-coal/75 p-7 backdrop-blur-md transition-[border-color,transform] duration-500 hover:-translate-y-2 hover:border-ember/60 sm:w-[400px] lg:h-[58vh] lg:max-h-[560px] lg:min-h-[460px]"
             >
@@ -79,7 +79,7 @@ export function ProgramRail({ programs }: { programs: Card[] }) {
               <div className="flex items-start justify-between">
                 <span className="display text-6xl text-white/10 transition-colors duration-500 group-hover:text-ember/40">{String(i + 1).padStart(2, "0")}</span>
                 <span className="border border-white/15 px-2.5 py-1 text-[0.62rem] font-bold uppercase tracking-[0.2em] text-mute">
-                  {ANIMALS[p.animal].name}
+                  {ATHLETES[p.athlete].name}
                 </span>
               </div>
               <div>

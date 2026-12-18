@@ -38,7 +38,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       slug: p.slug,
       name: p.name,
       category: p.category,
-      animal: p.animal,
+      athlete: p.athlete,
       tagline: p.tagline,
       whatsappMessage: p.whatsappMessage,
     })),

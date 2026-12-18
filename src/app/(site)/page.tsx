@@ -41,7 +41,7 @@ export default async function HomePage() {
         { value: 8, suffix: "", label: "HYROX race stations coached" },
       ];
 
-  const navPrograms = programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, animal: p.animal, tagline: p.tagline, whatsappMessage: p.whatsappMessage }));
+  const navPrograms = programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, athlete: p.athlete, tagline: p.tagline, whatsappMessage: p.whatsappMessage }));
 
   return (
     <>
@@ -81,7 +81,7 @@ export default async function HomePage() {
       <Transformations items={transformations} />
       <TrainerIntro trainer={trainer} />
 
-      <section id="pricing" data-beast="none" className="section-y relative bg-ink/70">
+      <section id="pricing" data-athlete="none" className="section-y relative bg-ink/70">
         <div className="container-x">
           <SectionLabel index="11">Membership & pricing</SectionLabel>
           <div className="mt-6 mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">

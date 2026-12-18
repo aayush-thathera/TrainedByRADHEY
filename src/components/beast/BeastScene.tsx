@@ -3,11 +3,11 @@
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
-import { ANIMALS, ANIMAL_ORDER, BEAST_MODELS } from "@/config/beasts";
-import type { Animal } from "@/lib/types";
+import { ATHLETE_ORDER, ATHLETE_MODELS } from "@/config/athletes";
+import type { AthleteKind } from "@/lib/types";
 import { beastStore } from "./store";
-import { orbShape, scatterShape, shapeFromGlyph, shapeFromModel, type BeastShape } from "./shapes";
-import { SILHOUETTES } from "./silhouettes";
+import { orbShape, scatterShape, shapeFromModel, type BeastShape } from "./shapes";
+import { athleteShape } from "@/components/athlete/heroes";
 
 const MORPH_SECONDS = 2.1;
 
@@ -161,9 +161,9 @@ function Beast({ count, reduced, pointer }: { count: number; reduced: boolean; p
   const group = useRef<THREE.Group>(null);
   const glow = useRef<THREE.Mesh>(null);
   const { viewport, size, gl } = useThree();
-  const cache = useRef(new Map<Animal, BeastShape>());
-  const modelRequested = useRef(new Set<Animal>());
-  const current = useRef<Animal | null>(null);
+  const cache = useRef(new Map<AthleteKind, BeastShape>());
+  const modelRequested = useRef(new Set<AthleteKind>());
+  const current = useRef<AthleteKind | null>(null);
   const progress = useRef(0);
   const opacity = useRef(0);
   const time = useRef(0);
@@ -235,16 +235,15 @@ function Beast({ count, reduced, pointer }: { count: number; reduced: boolean; p
     [geometry, material, glowMaterial],
   );
 
-  const getShape = (a: Animal): BeastShape => {
+  const getShape = (a: AthleteKind): BeastShape => {
     const cached = cache.current.get(a);
     if (cached) return cached;
-    const meta = ANIMALS[a];
-    const shape = shapeFromGlyph(SILHOUETTES[a] ?? meta.glyph, count, meta.flip, ANIMAL_ORDER.indexOf(a) + 3) ?? orbShape(count);
+    const shape = orbShape(count, ATHLETE_ORDER.indexOf(a) + 3);
     cache.current.set(a, shape);
-    const url = BEAST_MODELS[a];
-    if (url && !modelRequested.current.has(a)) {
+    const url = ATHLETE_MODELS[a];
+    if (!modelRequested.current.has(a)) {
       modelRequested.current.add(a);
-      shapeFromModel(url, count).then((model) => {
+      (url ? shapeFromModel(url, count) : athleteShape(a, count, ATHLETE_ORDER.indexOf(a) + 3).catch(() => null)).then((model) => {
         if (!model) return;
         cache.current.set(a, model);
         if (current.current === a) current.current = null; // re-morph into the realistic model
@@ -256,7 +255,7 @@ function Beast({ count, reduced, pointer }: { count: number; reduced: boolean; p
   // Pre-build the remaining sculptures while the browser is idle.
   useEffect(() => {
     let cancelled = false;
-    const queue = [...ANIMAL_ORDER];
+    const queue = [...ATHLETE_ORDER];
     const idle = (cb: () => void) =>
       typeof window.requestIdleCallback === "function" ? window.requestIdleCallback(cb, { timeout: 2000 }) : globalThis.setTimeout(cb, 120);
     const step = () => {
@@ -274,7 +273,7 @@ function Beast({ count, reduced, pointer }: { count: number; reduced: boolean; p
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [count]);
 
-  const morphTo = (a: Animal) => {
+  const morphTo = (a: AthleteKind) => {
     const shape = getShape(a);
     const pos = geometry.getAttribute("position") as THREE.BufferAttribute;
     const from = geometry.getAttribute("aFrom") as THREE.BufferAttribute;
@@ -309,7 +308,7 @@ function Beast({ count, reduced, pointer }: { count: number; reduced: boolean; p
     const dt = Math.min(delta, 0.05);
     time.current += dt;
     const st = beastStore.get();
-    const want = st.hover ?? st.animal;
+    const want = st.hover ?? st.athlete;
     if (want !== current.current) morphTo(want);
     progress.current = Math.min(1, progress.current + dt / (reduced ? 0.7 : MORPH_SECONDS));
 

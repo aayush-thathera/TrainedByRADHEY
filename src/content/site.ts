@@ -19,7 +19,7 @@ export const SETTINGS_SEED: Omit<SiteSettings, "updatedAt"> = {
   hero: {
     eyebrow: "Elite performance coaching",
     line1: "Unleash your",
-    line2: "inner beast.",
+    line2: "inner athlete.",
     support: "Build strength. Transform your body. Dominate your limits.",
     description:
       "Professional fitness coaching, personalised transformation programs, strength development, and elite athletic training designed to help you achieve your goals.",
