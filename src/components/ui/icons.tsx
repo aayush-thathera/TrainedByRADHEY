@@ -85,7 +85,7 @@ export function Logout({ size, ...p }: P) {
   );
 }
 
-/** Brand mark — three claw strikes. */
+/** Brand mark — three slanted bars. */
 export function ClawMark({ size = 28, ...p }: P) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" {...p}>

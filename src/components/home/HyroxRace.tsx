@@ -44,7 +44,7 @@ export function HyroxRace({ whatsappMessage }: { whatsappMessage: string }) {
 
   return (
     <section id="hyrox" className="section-y relative">
-      <div data-beast="wolf" data-beast-pos="right" data-beast-intensity="0.45" className="container-x grid gap-14 lg:grid-cols-12">
+      <div data-athlete="hybrid" data-athlete-pos="right" data-athlete-intensity="0.45" className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <SectionLabel index="06">HYROX performance</SectionLabel>
           <Reveal>

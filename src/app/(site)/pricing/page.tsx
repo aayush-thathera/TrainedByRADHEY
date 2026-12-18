@@ -19,7 +19,7 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
   const hasUnpriced = plans.some((p) => Object.values(p.prices).some((v) => !v));
   return (
     <>
-      <section data-beast="bull" data-beast-pos="hero" className="relative flex min-h-[60svh] flex-col justify-end pt-[32svh] pb-12 lg:justify-center lg:pt-20">
+      <section data-athlete="deadlift" data-athlete-pos="hero" className="relative flex min-h-[60svh] flex-col justify-end pt-[32svh] pb-12 lg:justify-center lg:pt-20">
         <div className="container-x">
           <SectionLabel>Membership & pricing</SectionLabel>
           <SplitReveal as="h1" immediate text={"Invest in\nyour performance."} className="display mt-6 text-[clamp(3.2rem,9vw,8.5rem)]" lineClasses={["", "text-ember"]} />
@@ -29,14 +29,14 @@ export default async function PricingPage({ searchParams }: { searchParams: Prom
         </div>
       </section>
 
-      <section data-beast="none" className="relative bg-ink/80 py-16 pb-28">
+      <section data-athlete="none" className="relative bg-ink/80 py-16 pb-28">
         <div className="container-x">
           <PricingExplorer programs={programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category }))} plans={plans} initial={program} compare />
         </div>
       </section>
 
       <section className="section-y relative">
-        <div data-beast="wolf" data-beast-pos="left" data-beast-intensity="0.45" className="container-x grid gap-12 lg:grid-cols-12">
+        <div data-athlete="hybrid" data-athlete-pos="left" data-athlete-intensity="0.45" className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:col-start-6">
             <SectionLabel>Payments</SectionLabel>
             <h2 className="display mt-6 mb-10 text-[clamp(2.4rem,5vw,4.5rem)]">Good to know</h2>

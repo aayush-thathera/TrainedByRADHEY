@@ -19,7 +19,7 @@ export default function OgImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase" }}>Unleash your</div>
-          <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase", color: "#FF6B00" }}>inner beast.</div>
+          <div style={{ fontSize: 112, fontWeight: 900, lineHeight: 0.9, textTransform: "uppercase", color: "#FF6B00" }}>inner athlete.</div>
         </div>
         <div style={{ fontSize: 26, letterSpacing: 4, textTransform: "uppercase", color: "#A5A5A5" }}>Strength · HYROX · Transformation · Youth athletic development</div>
       </div>

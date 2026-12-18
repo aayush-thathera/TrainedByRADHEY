@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { Animal, ProgramCategory } from "@/lib/types";
+import type { AthleteKind, ProgramCategory } from "@/lib/types";
 
 export interface NavProgram {
   slug: string;
   name: string;
   category: ProgramCategory;
-  animal: Animal;
+  athlete: AthleteKind;
   tagline: string;
   whatsappMessage: string;
 }

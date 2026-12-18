@@ -18,7 +18,7 @@ export function LiftingShowcase({ whatsappMessage }: { whatsappMessage: string }
   const [active, setActive] = useState(0);
   return (
     <section id="lifting" className="section-y relative">
-      <div data-beast="bull" data-beast-pos="left" className="container-x grid gap-12 lg:grid-cols-12">
+      <div data-athlete="deadlift" data-athlete-pos="left" className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7 lg:col-start-6">
           <SectionLabel index="05">Weight lifting</SectionLabel>
           <Reveal>

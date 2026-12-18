@@ -36,7 +36,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         whatsappConfigured: configured,
         razorpay: razorpayEnabled(),
         user: { name: user.name, role: user.role },
-        programs: programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, animal: p.animal, tagline: p.tagline, whatsappMessage: p.whatsappMessage })),
+        programs: programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, athlete: p.athlete, tagline: p.tagline, whatsappMessage: p.whatsappMessage })),
       }}
     >
       <Shell

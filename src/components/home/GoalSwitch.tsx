@@ -7,20 +7,20 @@ import { SectionLabel } from "@/components/ui/motion";
 import { cn } from "@/lib/format";
 import type { PlanTier, Program } from "@/lib/types";
 
-type G = Pick<Program, "slug" | "name" | "animal" | "headline" | "summary" | "focus" | "whatsappMessage">;
+type G = Pick<Program, "slug" | "name" | "athlete" | "headline" | "summary" | "focus" | "whatsappMessage">;
 
 export function GoalSwitch({ lose, gain, plans }: { lose: G; gain: G; plans: PlanTier[] }) {
   const [goal, setGoal] = useState<"lose" | "gain">("lose");
   const p = goal === "lose" ? lose : gain;
   const tiers = plans.filter((t) => t.programSlug === p.slug);
 
-  // Nudge the 3D director so the beast switches immediately.
+  // Nudge the 3D director so the athlete switches immediately.
   useEffect(() => {
     window.dispatchEvent(new Event("scroll"));
   }, [goal]);
 
   return (
-    <section id="goals" data-beast={p.animal} data-beast-pos="right" className="section-y relative">
+    <section id="goals" data-athlete={p.athlete} data-athlete-pos="right" className="section-y relative">
       <div className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <SectionLabel index="04">Body composition</SectionLabel>

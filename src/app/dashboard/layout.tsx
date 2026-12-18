@@ -33,7 +33,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
         whatsappConfigured: isWhatsAppConfigured(whatsapp),
         razorpay: razorpayEnabled(),
         user: { name: user.name, role: user.role },
-        programs: programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, animal: p.animal, tagline: p.tagline, whatsappMessage: p.whatsappMessage })),
+        programs: programs.map((p) => ({ slug: p.slug, name: p.name, category: p.category, athlete: p.athlete, tagline: p.tagline, whatsappMessage: p.whatsappMessage })),
       }}
     >
       <Shell area="Member" brand={settings.brandName} user={{ name: user.name, email: user.email }} nav={nav}>

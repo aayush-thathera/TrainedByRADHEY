@@ -13,7 +13,7 @@ const YOUTH_POINTS = ["Athletic development", "Mobility & flexibility", "Bodywei
 export function AgePaths({ adult }: { adult: NavProgram[] }) {
   const [active, setActive] = useState<"youth" | "adult" | null>(null);
   return (
-    <section id="paths" data-beast="eagle" data-beast-pos="center" data-beast-intensity="0.3" className="section-y relative">
+    <section id="paths" data-athlete="jump" data-athlete-pos="center" data-athlete-intensity="0.3" className="section-y relative">
       <div className="container-x">
         <SectionLabel index="02">Choose your path</SectionLabel>
         <Reveal>

@@ -1,4 +1,4 @@
-export type Animal = "gorilla" | "lion" | "tiger" | "wolf" | "eagle" | "bull";
+export type AthleteKind = "physique" | "overhead" | "sprint" | "hybrid" | "jump" | "deadlift";
 export type ProgramCategory = "youth" | "adult";
 export type Duration = 1 | 3 | 6 | 12;
 export const DURATIONS: Duration[] = [1, 3, 6, 12];
@@ -27,7 +27,7 @@ export interface Program {
   slug: string;
   category: ProgramCategory;
   name: string;
-  animal: Animal;
+  athlete: AthleteKind;
   tagline: string;
   headline: string;
   summary: string;

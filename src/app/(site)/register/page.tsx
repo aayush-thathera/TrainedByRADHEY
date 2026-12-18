@@ -11,7 +11,7 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
   const [{ next }, user] = await Promise.all([searchParams, getCurrentUser().catch(() => null)]);
   if (user) redirect(user.role === "admin" ? "/admin" : "/dashboard");
   return (
-    <section data-beast="tiger" data-beast-pos="right" data-beast-intensity="0.7" className="relative flex min-h-[80svh] items-center py-20">
+    <section data-athlete="sprint" data-athlete-pos="right" data-athlete-intensity="0.7" className="relative flex min-h-[80svh] items-center py-20">
       <div className="container-x">
         <div className="max-w-md border border-white/10 bg-coal/85 p-8 backdrop-blur-md sm:p-10">
           <ClawMark size={36} className="text-ember" />

@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default async function BookPage({ searchParams }: { searchParams: Promise<{ program?: string; plan?: string }> }) {
   const [{ program, plan }, programs, plans, user] = await Promise.all([searchParams, getPrograms(), getPlans(), getCurrentUser().catch(() => null)]);
   return (
-    <section data-beast="lion" data-beast-pos="left" data-beast-intensity="0.35" className="relative pt-16 pb-28 lg:pt-24">
+    <section data-athlete="overhead" data-athlete-pos="left" data-athlete-intensity="0.35" className="relative pt-16 pb-28 lg:pt-24">
       <div className="container-x grid gap-14 lg:grid-cols-12">
         <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
           <SectionLabel>Consultation</SectionLabel>

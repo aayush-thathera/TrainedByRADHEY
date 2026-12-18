@@ -34,7 +34,7 @@ export default async function AboutPage() {
   const [settings, trainer] = await Promise.all([getSettings(), getTrainer()]);
   return (
     <>
-      <section data-beast="lion" data-beast-pos="hero" className="relative flex min-h-[75svh] flex-col justify-end pt-[34svh] pb-16 lg:justify-center lg:pt-20">
+      <section data-athlete="overhead" data-athlete-pos="hero" className="relative flex min-h-[75svh] flex-col justify-end pt-[34svh] pb-16 lg:justify-center lg:pt-20">
         <div className="container-x">
           <SectionLabel>About {settings.brandName}</SectionLabel>
           <SplitReveal as="h1" immediate text={"Built on\ndiscipline."} className="display mt-6 text-[clamp(3.4rem,10vw,9rem)]" lineClasses={["", "text-ember"]} />
@@ -45,7 +45,7 @@ export default async function AboutPage() {
       </section>
 
       <section className="section-y relative">
-        <div data-beast="lion" data-beast-pos="left" data-beast-intensity="0.6" className="container-x grid gap-12 lg:grid-cols-12">
+        <div data-athlete="overhead" data-athlete-pos="left" data-athlete-intensity="0.6" className="container-x grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7 lg:col-start-6">
             <SectionLabel index="01">Fitness philosophy</SectionLabel>
             <ScrubText
@@ -67,7 +67,7 @@ export default async function AboutPage() {
 
       <Method steps={METHOD_STEPS} />
 
-      <section className="section-y relative" data-beast="none">
+      <section className="section-y relative" data-athlete="none">
         <div className="container-x">
           <SectionLabel>Coaching approach</SectionLabel>
           <h2 className="display mt-6 text-[clamp(2.6rem,6vw,5.5rem)]">How we coach</h2>
@@ -96,7 +96,7 @@ export default async function AboutPage() {
       <WhyUs items={WHY_US} />
       <TrainerIntro trainer={trainer} />
 
-      <section data-beast="gorilla" data-beast-pos="center" className="relative py-28 text-center lg:py-40">
+      <section data-athlete="physique" data-athlete-pos="center" className="relative py-28 text-center lg:py-40">
         <div className="container-x">
           <h2 className="display mx-auto max-w-5xl text-[clamp(2.8rem,7vw,7rem)]">
             Let&apos;s build your <span className="text-ember">plan.</span>

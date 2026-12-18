@@ -17,7 +17,7 @@ export function SmartImage({ src, alt, className, sizes, priority }: { src: stri
 
 export function WhyUs({ items }: { items: TitledText[] }) {
   return (
-    <section id="why" data-beast="lion" data-beast-pos="center" data-beast-intensity="0.3" className="section-y relative">
+    <section id="why" data-athlete="overhead" data-athlete-pos="center" data-athlete-intensity="0.3" className="section-y relative">
       <div className="container-x">
         <SectionLabel index="07">Why choose us</SectionLabel>
         <SplitReveal text={"Coaching you can\ntrust your body with."} className="display mt-6 text-[clamp(2.8rem,6.5vw,6rem)]" lineClasses={["", "text-outline"]} />
@@ -39,7 +39,7 @@ export function WhyUs({ items }: { items: TitledText[] }) {
 export function Method({ steps }: { steps: { step: string; title: string; text: string }[] }) {
   return (
     <section id="method" className="section-y relative">
-      <div data-beast="eagle" data-beast-pos="right" className="container-x grid gap-14 lg:grid-cols-12">
+      <div data-athlete="jump" data-athlete-pos="right" className="container-x grid gap-14 lg:grid-cols-12">
         <div className="lg:sticky lg:top-28 lg:col-span-5 lg:self-start">
           <SectionLabel index="08">Training methodology</SectionLabel>
           <SplitReveal text={"Assess.\nPlan. Train.\nMeasure."} className="display mt-6 text-[clamp(3rem,7vw,6.5rem)]" highlight={["measure."]} />
@@ -65,7 +65,7 @@ export function Method({ steps }: { steps: { step: string; title: string; text: 
 
 export function Transformations({ items }: { items: Transformation[] }) {
   return (
-    <section id="transformations" data-beast="none" className="section-y relative bg-ink/60">
+    <section id="transformations" data-athlete="none" className="section-y relative bg-ink/60">
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div>
@@ -125,7 +125,7 @@ export function TrainerIntro({ trainer }: { trainer: Trainer }) {
   ];
   return (
     <section id="coach" className="section-y relative">
-      <div data-beast="lion" data-beast-pos="center" data-beast-intensity="0.25" className="container-x grid gap-12 lg:grid-cols-12">
+      <div data-athlete="overhead" data-athlete-pos="center" data-athlete-intensity="0.25" className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <ClipReveal className="relative aspect-[4/5] overflow-hidden border border-white/10 bg-coal">
             {trainer.photo ? (
@@ -187,7 +187,7 @@ export function TrainerIntro({ trainer }: { trainer: Trainer }) {
 
 export function Testimonials({ items }: { items: Testimonial[] }) {
   return (
-    <section id="testimonials" data-beast="none" className="section-y relative bg-ink/60">
+    <section id="testimonials" data-athlete="none" className="section-y relative bg-ink/60">
       <div className="container-x">
         <SectionLabel index="12">Member voices</SectionLabel>
         <SplitReveal text="In their words." className="display mt-6 text-[clamp(2.8rem,6.5vw,6rem)]" />
@@ -228,7 +228,7 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
 export function FaqSection({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <section id="faq" className="section-y relative">
-      <div data-beast="wolf" data-beast-pos="left" data-beast-intensity="0.5" className="container-x grid gap-12 lg:grid-cols-12">
+      <div data-athlete="hybrid" data-athlete-pos="left" data-athlete-intensity="0.5" className="container-x grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-7 lg:col-start-6">
           <SectionLabel index="13">FAQ</SectionLabel>
           <SplitReveal text="Questions, answered." className="display mt-6 text-[clamp(2.8rem,6vw,5.5rem)]" />
@@ -243,7 +243,7 @@ export function FaqSection({ faqs }: { faqs: { q: string; a: string }[] }) {
 
 export function FinalCta() {
   return (
-    <section id="start" data-beast="gorilla" data-beast-pos="center" className="relative flex min-h-[90svh] items-center overflow-hidden py-28">
+    <section id="start" data-athlete="physique" data-athlete-pos="center" className="relative flex min-h-[90svh] items-center overflow-hidden py-28">
       <div className="container-x relative text-center">
         <p className="eyebrow">Your move</p>
         <SplitReveal

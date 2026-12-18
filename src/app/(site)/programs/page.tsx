@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, Shield } from "@/components/ui/icons";
 import { Reveal, SectionLabel, SplitReveal } from "@/components/ui/motion";
-import { ANIMALS } from "@/config/beasts";
+import { ATHLETES } from "@/config/athletes";
 import { getPrograms } from "@/lib/data";
 
 export const dynamic = "force-dynamic";
@@ -19,7 +19,7 @@ export default async function ProgramsPage() {
   const adult = programs.filter((p) => p.category === "adult");
   return (
     <>
-      <section data-beast="tiger" data-beast-pos="hero" className="relative flex min-h-[70svh] flex-col justify-end pt-[34svh] pb-16 lg:justify-center lg:pt-20">
+      <section data-athlete="sprint" data-athlete-pos="hero" className="relative flex min-h-[70svh] flex-col justify-end pt-[34svh] pb-16 lg:justify-center lg:pt-20">
         <div className="container-x">
           <SectionLabel>All programs</SectionLabel>
           <SplitReveal as="h1" immediate text={"Choose your\ndiscipline."} className="display mt-6 text-[clamp(3.4rem,10vw,9rem)]" lineClasses={["", "text-ember"]} />
@@ -29,13 +29,13 @@ export default async function ProgramsPage() {
         </div>
       </section>
 
-      <section data-beast="eagle" data-beast-pos="right" data-beast-intensity="0.5" className="relative py-16">
+      <section data-athlete="jump" data-athlete-pos="right" data-athlete-intensity="0.5" className="relative py-16">
         <div className="container-x">
           <p className="eyebrow mb-6">Category A · Youth 10–18</p>
           {youth.map((p) => (
             <Link key={p.slug} href={`/programs/${p.slug}`} className="group grid gap-8 border border-white/10 bg-coal/80 p-8 backdrop-blur-sm transition-colors hover:border-ember/60 lg:grid-cols-12 lg:p-12">
               <div className="lg:col-span-7">
-                <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-mute">{ANIMALS[p.animal].name} · {p.ageRange}</span>
+                <span className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-mute">{ATHLETES[p.athlete].name} · {p.ageRange}</span>
                 <h2 className="display mt-4 text-[clamp(2.6rem,6vw,5rem)]">{p.name}</h2>
                 <p className="mt-2 font-display text-2xl font-bold uppercase text-ember">{p.tagline}</p>
                 <p className="mt-5 max-w-xl text-mute">{p.summary}</p>
@@ -54,7 +54,7 @@ export default async function ProgramsPage() {
       </section>
 
       <section className="relative py-16 pb-28">
-        <div data-beast="gorilla" data-beast-pos="center" data-beast-intensity="0.3" className="container-x">
+        <div data-athlete="physique" data-athlete-pos="center" data-athlete-intensity="0.3" className="container-x">
           <p className="eyebrow mb-6">Category B · Adult 18+</p>
           <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
             {adult.map((p, i) => (
@@ -62,7 +62,7 @@ export default async function ProgramsPage() {
                 <Link href={`/programs/${p.slug}`} className="group flex h-full min-h-80 flex-col justify-between border border-white/10 bg-coal/80 p-7 backdrop-blur-sm transition-colors hover:border-ember/60">
                   <div className="flex items-start justify-between">
                     <span className="display text-5xl text-white/10 group-hover:text-ember/40">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="border border-white/15 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-mute">{ANIMALS[p.animal].name}</span>
+                    <span className="border border-white/15 px-2.5 py-1 text-[0.6rem] font-bold uppercase tracking-[0.2em] text-mute">{ATHLETES[p.athlete].name}</span>
                   </div>
                   <div>
                     <p className="text-[0.65rem] font-bold uppercase tracking-[0.2em] text-ember">{p.tagline}</p>
