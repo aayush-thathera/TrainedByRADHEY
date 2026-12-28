@@ -1,7 +1,7 @@
 /** Zod schemas shared by client forms and API routes. */
 import { z } from "zod";
 
-const ATHLETE_KINDS = ["physique", "overhead", "sprint", "hybrid", "jump", "deadlift"] as const;
+const ATHLETE_KINDS = ["physique", "overhead", "sprint", "hybrid", "jump", "deadlift", "yoga", "marathon"] as const;
 const STATUSES = ["new", "contacted", "scheduled", "completed", "cancelled"] as const;
 
 export const phoneField = z

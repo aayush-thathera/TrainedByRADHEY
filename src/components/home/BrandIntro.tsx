@@ -40,7 +40,7 @@ export function BrandIntro({ brand, pillars }: { brand: string; pillars: TitledT
       <div data-athlete="overhead" data-athlete-pos="center" data-athlete-intensity="0.6" className="container-x mt-28 lg:mt-40">
         <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <Reveal>
-            <p className="eyebrow mb-4">Six athletes · Six disciplines</p>
+            <p className="eyebrow mb-4">Eight athletes · Eight disciplines</p>
             <h2 className="display text-[clamp(2.6rem,6vw,5.5rem)]">
               Find your <span className="text-ember">athlete</span> within.
             </h2>
@@ -49,7 +49,7 @@ export function BrandIntro({ brand, pillars }: { brand: string; pillars: TitledT
             <p className="max-w-sm text-mute">Every program is led by an athlete who embodies its demands. Hover or tap to bring one forward.</p>
           </Reveal>
         </div>
-        <ul className="mt-12 grid grid-cols-2 border-t border-l border-white/[0.08] md:grid-cols-3 lg:grid-cols-6">
+        <ul className="mt-12 grid grid-cols-2 border-t border-l border-white/[0.08] md:grid-cols-4">
           {ATHLETE_ORDER.map((a, i) => {
             const m = ATHLETES[a];
             const active = hover === a;

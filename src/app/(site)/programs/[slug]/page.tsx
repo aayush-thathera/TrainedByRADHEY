@@ -13,6 +13,14 @@ import { ATHLETES } from "@/config/athletes";
 import { SITE_URL } from "@/config/site";
 import { getPlans, getProgram, getPrograms, getSettings } from "@/lib/data";
 import { cn, priceKey, tileGrid } from "@/lib/format";
+import { PlayerClient } from "@/components/workout/PlayerClient";
+import { exercisesFor, type BodyPartId } from "@/content/exercises";
+
+/** Programs with their own set of 3D demos in the Body Workout library. */
+const DEMOS: Record<string, { group: BodyPartId; title: string; text: string; lead: string }> = {
+  yoga: { group: "yoga", title: "See every pose in 3D.", text: "Rotate the athlete, slow it down and stop at the final position. Ten asanas, each with steps, breathing and common mistakes.", lead: "warrior-2" },
+  "marathon-training": { group: "marathon", title: "Study your stride in 3D.", text: "Slow the runner down and look from the side. Ten running drills and strength moves from the plan.", lead: "easy-run" },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +44,8 @@ export default async function ProgramPage({ params }: Props) {
   const { slug } = await params;
   const [program, plans, all, settings] = await Promise.all([getProgram(slug), getPlans(slug), getPrograms(), getSettings()]);
   if (!program) notFound();
+  const demos = DEMOS[slug];
+  const lead = demos && exercisesFor(demos.group).find((e) => e.slug === demos.lead);
   const p = program;
   const beast = ATHLETES[p.athlete];
   const youth = p.category === "youth";
@@ -164,6 +174,31 @@ export default async function ProgramPage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      {/* 3D DEMOS */}
+      {demos && lead && (
+        <section aria-labelledby="demos-h" data-athlete="none" className="section-y relative bg-ink/80">
+          <div className="container-x grid gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
+              <PlayerClient pattern={lead.pattern} params={lead.params} primary={lead.glow} secondary={lead.glow2} phases={lead.phases} className="h-[62svh] min-h-[440px] w-full" />
+            </div>
+            <div className="lg:col-span-5">
+              <h2 id="demos-h" className="display text-[clamp(2.4rem,5vw,4.2rem)]">{demos.title}</h2>
+              <p className="mt-5 text-mute">{demos.text}</p>
+              <ul className="mt-8 border-t border-white/[0.08]">
+                {exercisesFor(demos.group).map((e) => (
+                  <li key={e.slug}>
+                    <Link href={`/body-workout/${demos.group}/${e.slug}`} className="group flex items-center justify-between gap-4 border-b border-white/[0.08] py-3 transition-colors hover:border-ember/50">
+                      <span className="font-display text-lg font-bold transition-colors group-hover:text-ember">{e.name}</span>
+                      <ArrowUpRight size={14} className="shrink-0 text-ember" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* BENEFITS */}
       <section aria-labelledby="benefits-h" data-athlete="none" className="relative border-y border-white/[0.07] bg-coal/80 py-20 backdrop-blur-sm lg:py-28">

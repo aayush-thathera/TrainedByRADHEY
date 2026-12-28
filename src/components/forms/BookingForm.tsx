@@ -120,7 +120,7 @@ export function BookingForm({ programs, plans, initialProgram, initialPlan, pref
           </ol>
         </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <WhatsAppButton message={`Hello, I just submitted a consultation request (Ref ${ref}) for ${programName}. Looking forward to hearing from you.`} variant="primary">
+          <WhatsAppButton message={`Hi Radhey! I just sent a consultation request on TrainedByRADHEY.\n\n• Reference: *${ref}*\n• Program: ${programName}\n\nPlease let me know when we can talk.`} variant="primary">
             Follow up on WhatsApp
           </WhatsAppButton>
           <Button href="/" variant="ghost">

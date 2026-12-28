@@ -99,7 +99,7 @@ export function DevNotice() {
   return (
     <div className="fixed bottom-4 left-4 z-[80] max-w-xs border border-ember/50 bg-coal p-3 text-xs text-mute shadow-2xl">
       <p>
-        <b className="text-ember">Dev notice:</b> WhatsApp number is a placeholder. Set <code>NEXT_PUBLIC_WHATSAPP_NUMBER</code> or Admin › Settings.
+        <b className="text-ember">Dev notice:</b> WhatsApp number is a placeholder. Set it in <code>src/config/site.ts</code> or Admin › Settings.
       </p>
       <button className="mt-2 font-bold text-white underline" onClick={() => setOpen(false)}>
         Dismiss
