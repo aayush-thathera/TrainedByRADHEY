@@ -1,5 +1,6 @@
 "use client";
 
+import { waMessage } from "@/config/site";
 import { AnimatePresence, motion } from "framer-motion";
 import { useMemo, useState } from "react";
 import { useSite } from "@/components/site/SiteProvider";
@@ -120,7 +121,7 @@ export function BookingForm({ programs, plans, initialProgram, initialPlan, pref
           </ol>
         </div>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <WhatsAppButton message={`Hi Radhey! I just sent a consultation request on TrainedByRADHEY.\n\n• Reference: *${ref}*\n• Program: ${programName}\n\nPlease let me know when we can talk.`} variant="primary">
+          <WhatsAppButton message={waMessage(`I have just sent a consultation request on your website for *${programName}*. My reference number is *${ref}*.`, "Could you please let me know when we can talk?")} variant="primary">
             Follow up on WhatsApp
           </WhatsAppButton>
           <Button href="/" variant="ghost">

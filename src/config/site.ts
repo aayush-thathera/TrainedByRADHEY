@@ -26,21 +26,22 @@ export const BRAND = {
 export const COACH_NAME = "Radhey";
 
 /**
- * WhatsApp message in one consistent shape: greeting, why the visitor is writing, a few lines
- * they can fill in before sending, and a closing question. *Stars* render as bold in WhatsApp.
+ * WhatsApp message a visitor can send as it is: respectful greeting, why they are writing,
+ * one clear question, thanks. *Stars* render as bold. No emoji: some WhatsApp desktop
+ * versions break them in links.
  */
-export function waMessage(intro: string, ask: string[], close: string) {
-  return [`Hi ${COACH_NAME}! ${intro}`, ask.map((a) => `• ${a}: `).join("\n"), close].filter(Boolean).join("\n\n");
+export function waMessage(why: string, question: string) {
+  return `Namaste ${COACH_NAME} ji,\n\n${why}\n\n${question}\n\nThank you!`;
 }
 
-/** Message for a training program page. */
-export function programMessage(program: string, ask: string[]) {
-  return waMessage(`I saw the *${program}* program on your website ${BRAND.name} and I'd like to join.`, ["My name", ...ask], "Please share the plans, timings and fees.");
+/** Message for a training program page. `goal` is the visitor's goal in one sentence. */
+export function programMessage(program: string, goal: string) {
+  return waMessage(`I saw your *${program}* program on the ${BRAND.name} website and I'd love to join. ${goal}`, "Could you please share the fees, timings and how I can get started?");
 }
 
 /** Default WhatsApp messages for non-program buttons. Program messages live on each program. */
 export const WA_MESSAGES = {
-  general: waMessage(`I found you through your website ${BRAND.name} and I'd like to book a fitness consultation.`, ["My name", "My goal", "Training experience", "Best time to call"], "When can we talk?"),
-  youth: waMessage(`I'm a parent, and I'm interested in the *Youth Athletic Development* program (ages 10–18) on ${BRAND.name}.`, ["My name", "My child's age", "Sports or activities they do"], "Please share the details, timings and fees."),
-  pricing: waMessage(`I was looking at the plans on ${BRAND.name} and I'd like help choosing the right one.`, ["My name", "My goal", "Days per week I can train"], "Which plan would you suggest, and what does it cost?"),
+  general: waMessage(`I visited your website *${BRAND.name}* and I'd like to start my fitness journey with you.`, "Could you please guide me on which program is right for me, along with the fees and timings?"),
+  youth: waMessage(`I'm a parent and I saw your *Youth Athletic Development* program on the ${BRAND.name} website. I'd like my child to train with you.`, "Could you please share the details for their age group, the fees and timings?"),
+  pricing: waMessage(`I was looking at the training plans on your website *${BRAND.name}* and I'd like to join.`, "Could you please suggest the best plan for me and share the fees?"),
 };
