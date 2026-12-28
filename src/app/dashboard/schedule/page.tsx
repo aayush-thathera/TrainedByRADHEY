@@ -24,7 +24,7 @@ export default async function SchedulePage() {
           })}
         </ol>
       ) : (
-        <Empty title="Schedule coming soon" text="Your coach adds your personalised weekly schedule after your consultation and assessment." action={<WhatsAppButton message={`Hello, this is ${user.name}. Could you share my workout schedule?`} size="sm">Ask your coach</WhatsAppButton>} />
+        <Empty title="Schedule coming soon" text="Your coach adds your personalised weekly schedule after your consultation and assessment." action={<WhatsAppButton message={`Hi Radhey! This is ${user.name}. Could you share my workout schedule?`} size="sm">Ask your coach</WhatsAppButton>} />
       )}
     </>
   );

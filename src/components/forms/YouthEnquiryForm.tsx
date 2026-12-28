@@ -76,7 +76,7 @@ export function YouthEnquiryForm() {
           Thank you, {f.parentName.split(" ")[0]}. Your enquiry for {f.childName.split(" ")[0]} has been saved with reference <b className="text-white">{ref}</b>. We&apos;ll contact you on {f.parentPhone} to arrange a consultation — nothing is booked until we&apos;ve spoken with you.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-          <WhatsAppButton message={`${WA_MESSAGES.youth} (Enquiry ref ${ref})`} variant="primary">
+          <WhatsAppButton message={`${WA_MESSAGES.youth}\n\nEnquiry reference: *${ref}*`} variant="primary">
             Follow up on WhatsApp
           </WhatsAppButton>
           <Button href="/programs/youth-fitness" variant="ghost">
