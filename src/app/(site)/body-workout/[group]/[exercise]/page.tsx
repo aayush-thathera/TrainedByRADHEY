@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { ArrowUpRight, WhatsAppIcon } from "@/components/ui/icons";
 import { PlayerClient } from "@/components/workout/PlayerClient";
 import { allExerciseRoutes, getBodyPart, getExercise, partsFor, relatedTo } from "@/content/exercises";
+import { BRAND, waMessage } from "@/config/site";
 import { getSettings, resolveWhatsApp } from "@/lib/data";
 import { waHref } from "@/lib/whatsapp";
 
@@ -100,7 +101,7 @@ export default async function ExercisePage({ params }: Params) {
           <div className="bg-coal p-6">
             <p className={label}>Starting position</p>
             <p className="mt-3 text-sm leading-relaxed text-white/85">{e.setup}</p>
-            <a href={waHref(whatsapp, `Hello, I'd like coaching on the ${e.name}. Can you help me with technique and a plan?`)} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#25D366] hover:text-white">
+            <a href={waHref(whatsapp, waMessage(`I was watching the *${e.name}* 3D demo on ${BRAND.name} and I'd like your help with my technique.`, ["My name", "Training experience", "Any injury or pain"], "Can you guide me?"))} target="_blank" rel="noopener noreferrer" className="mt-6 inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-[#25D366] hover:text-white">
               <WhatsAppIcon size={16} /> Ask a coach on WhatsApp
             </a>
           </div>

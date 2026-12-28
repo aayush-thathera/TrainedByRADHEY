@@ -6,7 +6,7 @@ export interface AthleteMeta {
   virtue: string;
 }
 
-/** The six 3D athletes of the background scene, each tied to a training discipline. */
+/** The 3D athletes of the background scene, each tied to a training discipline. */
 export const ATHLETES: Record<AthleteKind, AthleteMeta> = {
   physique: { name: "Builder", trait: "Strength & Muscle", virtue: "Raw strength, built with patience." },
   overhead: { name: "Champion", trait: "Leadership & Confidence", virtue: "Lead yourself first." },
@@ -14,9 +14,11 @@ export const ATHLETES: Record<AthleteKind, AthleteMeta> = {
   hybrid: { name: "Hybrid", trait: "Endurance & Discipline", virtue: "Relentless. Every single day." },
   jump: { name: "Jumper", trait: "Focus & Ambition", virtue: "See the target. Rise to it." },
   deadlift: { name: "Lifter", trait: "Power & Lifting", virtue: "Drive through resistance." },
+  yoga: { name: "Yogi", trait: "Balance & Breath", virtue: "Calm mind. Strong body." },
+  marathon: { name: "Runner", trait: "Distance & Stamina", virtue: "One step, then the next." },
 };
 
-export const ATHLETE_ORDER: AthleteKind[] = ["physique", "overhead", "sprint", "hybrid", "jump", "deadlift"];
+export const ATHLETE_ORDER: AthleteKind[] = ["physique", "overhead", "sprint", "hybrid", "jump", "deadlift", "yoga", "marathon"];
 
 /** Old program records stored an animal; map them to the matching athlete. */
 export const LEGACY_ATHLETE: Record<string, AthleteKind> = { gorilla: "physique", lion: "overhead", tiger: "sprint", wolf: "hybrid", eagle: "jump", bull: "deadlift" };

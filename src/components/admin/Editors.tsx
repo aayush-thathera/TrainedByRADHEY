@@ -70,7 +70,7 @@ const PROGRAM_FIELDS: FieldDef[] = [
   { kind: "list", name: "safety", label: "Safety notes" },
   { kind: "objects", name: "faqs", label: "FAQs", itemLabel: "FAQ", fields: qa },
   { kind: "section", title: "WhatsApp & SEO" },
-  { kind: "textarea", name: "whatsappMessage", label: "WhatsApp prefilled message", rows: 2 },
+  { kind: "textarea", name: "whatsappMessage", label: "WhatsApp prefilled message", rows: 8 },
   { kind: "text", name: "seoTitle", label: "SEO title" },
   { kind: "textarea", name: "seoDescription", label: "Meta description", rows: 2 },
 ];
@@ -217,7 +217,7 @@ export function SettingsEditor({ settings }: { settings: SiteSettings }) {
     <EntityForm
       fields={[
         { kind: "section", title: "WhatsApp", description: "Every enquiry button on the website opens a chat with this number." },
-        { kind: "text", name: "whatsappNumber", label: "WhatsApp number", hint: "Digits only incl. country code, e.g. 919876543210. Leave empty to use NEXT_PUBLIC_WHATSAPP_NUMBER." },
+        { kind: "text", name: "whatsappNumber", label: "WhatsApp number", hint: "Digits only incl. country code, e.g. 919876543210. Leave empty to use the default number." },
         { kind: "section", title: "Brand" },
         { kind: "text", name: "brandName", label: "Brand name", half: true },
         { kind: "text", name: "brandTagline", label: "Brand tagline", half: true },

@@ -36,7 +36,7 @@ The admin **Overview → Launch checklist** tracks these.
 
 | What | Where |
 |---|---|
-| **WhatsApp number** | `NEXT_PUBLIC_WHATSAPP_NUMBER` in `.env.local` (or `WHATSAPP_NUMBER` in `src/config/site.ts`), or **Admin › Site settings** (admin value wins). Digits only incl. country code, e.g. `919876543210`. |
+| **WhatsApp number** | `WHATSAPP_NUMBER` in `src/config/site.ts`, or **Admin › Site settings** (admin value wins). Digits only incl. country code, e.g. `919876543210`. |
 | **Prices** | **Admin › Pricing plans**. Every program has 3 tiers × 1/3/6/12-month prices. Empty = shows `₹XXXX` and routes to WhatsApp. The database currently holds **demo prices** (`npm run demo-prices`; undo with `npm run demo-prices -- --clear`) — replace them with real prices before launch. |
 | **Trainer profile** | **Admin › Trainer** — name, photo, bio, real qualifications/certifications/achievements only. |
 | **Contact & socials** | **Admin › Site settings**. |
@@ -50,7 +50,7 @@ The admin **Overview → Launch checklist** tracks these.
 
 ## WhatsApp integration
 
-- One configurable number (env → config → admin override). All buttons use `https://wa.me/<number>?text=<encoded message>`, which opens the WhatsApp app when installed and WhatsApp Web otherwise.
+- One configurable number (config → admin override). All buttons use `https://wa.me/<number>?text=<encoded message>`, which opens the WhatsApp app when installed and WhatsApp Web otherwise.
 - Every program has its own prefilled message (editable in Admin › Programs). Plan cards send plan + duration, e.g. *"…the HYROX Performance (3 months) of your HYROX Training Program…"*.
 - A floating WhatsApp button appears on every public page and adapts its message to the program being viewed.
 
@@ -116,7 +116,7 @@ If the database is unreachable, public pages still render from the bundled seed 
 1. Push the project to a GitHub repository and import it in Vercel (framework preset: Next.js — no extra config needed).
 2. **MongoDB Atlas** is required (a local `mongod` is not reachable from Vercel). In Atlas › Network Access allow `0.0.0.0/0`, because Vercel has no fixed IPs.
 3. **Cloudinary is required for image uploads** — Vercel's filesystem is read-only, so local upload storage is disabled there.
-4. In Vercel › Settings › Environment Variables add everything from `.env.example`: `MONGODB_URI`, `MONGODB_DB`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` (your Vercel/custom domain), `NEXT_PUBLIC_WHATSAPP_NUMBER`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, the `CLOUDINARY_*` keys and, when ready, the `RAZORPAY_*` keys. Redeploy after changing a `NEXT_PUBLIC_*` value (they are baked in at build time).
+4. In Vercel › Settings › Environment Variables add everything from `.env.example`: `MONGODB_URI`, `MONGODB_DB`, `AUTH_SECRET`, `NEXT_PUBLIC_SITE_URL` (your Vercel/custom domain), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, the `CLOUDINARY_*` keys and, when ready, the `RAZORPAY_*` keys. Redeploy after changing a `NEXT_PUBLIC_*` value (they are baked in at build time).
 5. Point the Razorpay webhook to `https://YOUR_DOMAIN/api/payments/webhook`.
 6. Note: the spam rate limiter is in-memory, so on Vercel it applies per server instance (the honeypot still applies everywhere).
 

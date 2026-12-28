@@ -5,6 +5,7 @@ import { S, both, demo, feet, standing, type Demo } from "../kit";
 import * as upper from "./upper";
 import * as lower from "./lower";
 import * as core from "./core";
+import * as flow from "./flow";
 
 export type { Demo, Frame, View } from "../kit";
 
@@ -82,6 +83,8 @@ export const PATTERNS = {
   hold: core.hold,
   wristRoller: core.wristRoller,
   shrug: core.shrug,
+  yoga: flow.yoga,
+  run: flow.run,
 } as const;
 
 export type PatternId = keyof typeof PATTERNS;
