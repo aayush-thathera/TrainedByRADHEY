@@ -15,5 +15,5 @@ export function waHref(number: string, message: string) {
 
 export function planMessage(programName: string, planName: string, months: number) {
   const program = /program$/i.test(programName) ? programName : `${programName} Program`;
-  return waMessage(`I'd like to join the *${planName}* plan (${months} month${months > 1 ? "s" : ""}) of your *${program}* on ${BRAND.name}.`, ["My name", "I'd like to start on"], "Please share the fees and the next steps.");
+  return waMessage(`I'd like to join the *${planName}* plan (${months} month${months > 1 ? "s" : ""}) of your *${program}* on the ${BRAND.name} website.`, "Could you please share the fees and how I can get started?");
 }
