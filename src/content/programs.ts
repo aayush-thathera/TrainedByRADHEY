@@ -3,6 +3,7 @@
  * Written to be factual and safe: no guaranteed results, no medical claims.
  * Everything here is copied into the database on first run and is editable in Admin › Programs.
  */
+import { WA_MESSAGES, programMessage } from "@/config/site";
 import type { Program } from "@/lib/types";
 
 type Seed = Omit<Program, "_id" | "updatedAt">;
@@ -123,7 +124,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "Can parents watch sessions?", a: "Yes. Parents are welcome at the first assessment, and we share regular progress updates." },
       { q: "My child has a medical condition — can they join?", a: "Please share details during the consultation. We may ask for clearance from your child's doctor and will adapt sessions accordingly." },
     ],
-    whatsappMessage: "Hello, I am a parent interested in your Youth Fitness Program. Please share the details.",
+    whatsappMessage: WA_MESSAGES.youth,
     heroImage: "",
     seoTitle: "Youth Fitness Program (Ages 10–18) — Safe Athletic Development",
     seoDescription:
@@ -215,7 +216,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "I'm a complete beginner. Is this for me?", a: "Yes. Every program starts with an assessment and technique coaching at your level." },
       { q: "Will I do lots of cardio?", a: "Cardio is part of the plan, but strength training is the foundation — it helps you keep muscle while you lose fat." },
     ],
-    whatsappMessage: "Hello, I am interested in your Weight Loss Program. Please share the available plans and pricing.",
+    whatsappMessage: programMessage("Weight Loss", ["Current weight", "Target weight"]),
     heroImage: "",
     seoTitle: "Weight Loss Program — Strength-Based Fat Loss Coaching",
     seoDescription:
@@ -304,7 +305,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "Do I need supplements?", a: "No supplement is required. We focus on food first; if you have questions about supplements, speak to a doctor or registered dietitian." },
       { q: "I have a small appetite. Can I still gain?", a: "Yes — we use practical strategies like meal structure and calorie-dense whole foods to make it manageable." },
     ],
-    whatsappMessage: "Hello, I want to join your Weight Gain Program. Please share the details.",
+    whatsappMessage: programMessage("Weight Gain", ["Current weight", "Target weight"]),
     heroImage: "",
     seoTitle: "Weight Gain Program — Healthy Muscle & Mass Building",
     seoDescription:
@@ -383,7 +384,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "How long until I see muscle growth?", a: "It varies with training history, genetics, nutrition and consistency. Beginners often notice strength changes first. We don't guarantee timelines." },
       { q: "Can I build muscle and lose fat at the same time?", a: "Some people, especially beginners, can make progress on both. Your coach will advise the best approach for your situation." },
     ],
-    whatsappMessage: "Hello, I am interested in your Muscle Building Program. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Muscle Building", ["Training experience", "Days per week I can train"]),
     heroImage: "",
     seoTitle: "Muscle Building Program — Hypertrophy Coaching",
     seoDescription:
@@ -468,7 +469,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "I've never touched a barbell. Can I join?", a: "Absolutely — the Beginner Lifting plan starts from technique fundamentals." },
       { q: "Will lifting heavy hurt my back?", a: "Good technique, sensible progression and supervision reduce risk. If you have a history of back pain, tell us and consult your doctor first." },
     ],
-    whatsappMessage: "Hello, I am interested in Weight Lifting Training. Please share the membership plans.",
+    whatsappMessage: programMessage("Weight Lifting", ["Training experience", "Lift I want to improve"]),
     heroImage: "",
     seoTitle: "Weight Lifting Program — Squat, Deadlift, Bench & Press Coaching",
     seoDescription:
@@ -539,7 +540,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "Will strength training make me bulky?", a: "Building significant size takes dedicated training and nutrition. This program focuses on strength and capability." },
       { q: "How is this different from Weight Lifting?", a: "Strength Training uses a wide range of tools for all-round strength. Weight Lifting specialises in the four big barbell lifts." },
     ],
-    whatsappMessage: "Hello, I am interested in your Strength Training Program. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Strength Training", ["Training experience", "My goal"]),
     heroImage: "",
     seoTitle: "Strength Training Program — Build Total-Body Strength",
     seoDescription: "Foundational strength coaching with free weights, kettlebells and bodyweight. Progressive, technique-first programming for all levels.",
@@ -628,7 +629,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "Do you train Doubles and Relay teams?", a: "Yes — team sessions can be arranged. Ask us on WhatsApp." },
       { q: "Are you an official HYROX gym?", a: "We provide independent training for HYROX events. HYROX is a trademark of its respective owner; we are not affiliated unless stated." },
     ],
-    whatsappMessage: "Hello, I want to join HYROX Training. Please share the training details and pricing.",
+    whatsappMessage: programMessage("HYROX Training", ["Race date (if booked)", "My current 5 km time"]),
     heroImage: "",
     seoTitle: "HYROX Training Program — Race Preparation & Station Coaching",
     seoDescription:
@@ -698,7 +699,7 @@ export const PROGRAM_SEED: Seed[] = [
       { q: "How many sessions per week do I need?", a: "It depends on your goal, schedule and budget. Two to three sessions per week suits most people; your coach will recommend a plan." },
       { q: "Can I bring a partner?", a: "Partner sessions may be available — ask us during your consultation." },
     ],
-    whatsappMessage: "Hello, I am interested in Personal Training. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Personal Training", ["My goal", "Preferred timing"]),
     heroImage: "",
     seoTitle: "Personal Training — 1:1 Fitness Coaching",
     seoDescription: "Fully personalised 1:1 personal training with assessment, custom programming, technique coaching and regular progress reviews.",
@@ -765,7 +766,7 @@ export const PROGRAM_SEED: Seed[] = [
     ],
     safety: ADULT_SAFETY,
     faqs: [{ q: "Is this a group class?", a: "Plans range from small-group to 1:1 coaching. See the membership plans below." }],
-    whatsappMessage: "Hello, I am interested in your Functional Fitness Program. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Functional Fitness", ["My goal", "Days per week I can train"]),
     heroImage: "",
     seoTitle: "Functional Fitness Program — Athletic All-Round Training",
     seoDescription: "Functional fitness coaching blending strength, power, conditioning, agility and mobility for real-world performance.",
@@ -831,7 +832,7 @@ export const PROGRAM_SEED: Seed[] = [
     ],
     safety: [...ADULT_SAFETY, "Training load increases gradually to reduce overuse-injury risk."],
     faqs: [{ q: "Do you coach cycling and swimming?", a: "Running and mixed-modal endurance are our core focus. Ask about other disciplines during your consultation." }],
-    whatsappMessage: "Hello, I am interested in your Endurance Training Program. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Endurance Training", ["Longest run so far", "Event or goal"]),
     heroImage: "",
     seoTitle: "Endurance Training Program — Running & Stamina Coaching",
     seoDescription: "Structured endurance coaching: aerobic base, threshold development, strength support, pacing and event preparation.",
@@ -897,7 +898,7 @@ export const PROGRAM_SEED: Seed[] = [
     ],
     safety: [...ADULT_SAFETY, "Mobility work should never be painful — tell your coach about any pain."],
     faqs: [{ q: "Is this yoga?", a: "No — although it shares some positions. Mobility training focuses on active control and strength through range." }],
-    whatsappMessage: "Hello, I am interested in your Mobility & Flexibility Program. Please share the plans and pricing.",
+    whatsappMessage: programMessage("Mobility & Flexibility", ["Areas that feel stiff", "My daily routine (desk job, sport…)"]),
     heroImage: "",
     seoTitle: "Mobility & Flexibility Program — Move Freely",
     seoDescription: "Targeted mobility and flexibility coaching for usable range of motion, better posture and improved movement quality.",
