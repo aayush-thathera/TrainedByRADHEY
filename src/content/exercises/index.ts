@@ -1,9 +1,10 @@
 /**
- * Body Workout library — 14 muscle groups × exactly 10 exercises each.
+ * Body Workout library — 14 muscle groups plus Yoga and Marathon, × exactly 10 exercises each.
  * Exercises shared between groups (e.g. Deadlift in Back and Full Body) are defined once.
  * General education only — not a substitute for coaching or medical advice.
  */
 import { CORE } from "./core";
+import { FLOW } from "./flow";
 import { LOWER } from "./lower";
 import { SAFE, type BodyPart, type BodyPartId, type Exercise, type ExerciseInput } from "./types";
 import { UPPER } from "./upper";
@@ -151,6 +152,26 @@ export const BODY_PARTS: BodyPart[] = [
     side: "back",
     exercises: ["barbell-shrugs", "dumbbell-shrugs", "smith-machine-shrugs", "upright-row", "face-pull", "farmers-carry", "rack-pull", "trap-bar-shrugs", "cable-shrugs", "prone-y-raise"],
   },
+  {
+    id: "yoga",
+    name: "Yoga",
+    region: "Yoga & running",
+    muscles: "Hips, spine, shoulders & core",
+    summary: "Classic asanas for flexibility, balance and a strong, calm core. Move slowly into each pose, hold it with steady breathing, and come out with the same control.",
+    glow: ["core", "hamstrings", "shoulders"],
+    side: "front",
+    exercises: ["mountain-pose", "tree-pose", "warrior-1", "warrior-2", "triangle-pose", "downward-dog", "cobra-pose", "bridge-pose", "boat-pose", "childs-pose"],
+  },
+  {
+    id: "marathon",
+    name: "Marathon",
+    region: "Yoga & running",
+    muscles: "Legs, hips & core for distance running",
+    summary: "Running form, drills and the strength work that keeps a runner going. Good technique saves energy on every step, and a marathon has around 40,000 of them.",
+    glow: ["quads", "calves", "hamstrings", "glutes"],
+    side: "front",
+    exercises: ["easy-run", "strides", "high-knees", "butt-kicks", "a-skip", "walking-lunge", "step-ups", "single-leg-calf-raise", "glute-bridge", "side-plank"],
+  },
 ];
 
 function finish(slug: string, e: ExerciseInput): Exercise {
@@ -168,7 +189,7 @@ function finish(slug: string, e: ExerciseInput): Exercise {
   };
 }
 
-const ALL: Record<string, ExerciseInput> = { ...UPPER, ...LOWER, ...CORE };
+const ALL: Record<string, ExerciseInput> = { ...UPPER, ...LOWER, ...CORE, ...FLOW };
 
 export const EXERCISES: Record<string, Exercise> = Object.fromEntries(Object.entries(ALL).map(([slug, e]) => [slug, finish(slug, e)]));
 

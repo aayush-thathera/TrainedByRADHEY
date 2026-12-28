@@ -63,6 +63,8 @@ function DemoScene({
     const b = frameObjects([athlete.group, props.group]);
     const target = a.target.clone().add(b.target).multiplyScalar(0.5);
     const radius = Math.max(a.radius + a.target.distanceTo(target), b.radius + b.target.distanceTo(target)) * 0.86;
+    // aim a little low so the feet stay clear of the controls
+    target.y -= radius * 0.14;
     onFraming({ target, radius });
   }, [demo, athlete, props, onFraming]);
 

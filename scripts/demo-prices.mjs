@@ -21,6 +21,8 @@ const MONTHLY = {
   "functional-fitness": [2499, 3999, 10999],
   "endurance-training": [2499, 3999, 9999],
   "mobility-flexibility": [1999, 2999, 7999],
+  "yoga": [1999, 2999, 8999],
+  "marathon-training": [2499, 3999, 9999],
 };
 
 // Longer commitments get a lower effective monthly rate; rounded to ₹…99.

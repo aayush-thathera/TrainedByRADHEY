@@ -88,7 +88,16 @@ function deadlift(): Frame {
   return makeDemo("hinge").frame(0.24);
 }
 
-export const HERO_POSES: Record<AthleteKind, () => Frame> = { physique, overhead, sprint, hybrid, jump, deadlift };
+export const HERO_POSES: Record<AthleteKind, () => Frame> = {
+  physique,
+  overhead,
+  sprint,
+  hybrid,
+  jump,
+  deadlift,
+  yoga: () => ({ ...makeDemo("yoga", { pose: "tree" }).frame(0.5), props: [] }),
+  marathon: () => makeDemo("run", { kind: "strides" }).frame(0.25),
+};
 
 export interface ParticleShape {
   positions: Float32Array;

@@ -31,7 +31,7 @@ async function runSeed() {
     await db
       .collection<Trainer>("trainer")
       .updateOne({ _id: "trainer" }, { $setOnInsert: { ...TRAINER_SEED, updatedAt: ts } }, { upsert: true });
-    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 2 } }, { upsert: true });
+    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 3 } }, { upsert: true });
   } else if ((done.version ?? 1) < 2) {
     // v2: BEASTFORGE → TrainedByRADHEY, animals → athletes (only replaces untouched defaults)
     const settings = db.collection<SiteSettings>("settings");
@@ -43,6 +43,18 @@ async function runSeed() {
       await programs.updateOne({ _id: p._id }, { $set: { athlete: athleteOf(p) }, $unset: { animal: "" } });
     }
     await meta.updateOne({ _id: "seed" }, { $set: { version: 2 } });
+  }
+
+  if (done && (done.version ?? 1) < 3) {
+    // v3: Yoga + Marathon, and WhatsApp messages addressed to Radhey (admin-written messages are kept)
+    const programs = db.collection<Program>("programs");
+    const plans = db.collection<PlanTier>("plans");
+    for (const p of PROGRAM_SEED) {
+      await programs.updateOne({ slug: p.slug }, { $setOnInsert: { ...p, _id: newId(), updatedAt: now() } }, { upsert: true });
+      await programs.updateOne({ slug: p.slug, whatsappMessage: { $regex: "^Hello, " } }, { $set: { whatsappMessage: p.whatsappMessage } });
+      if (!(await plans.countDocuments({ programSlug: p.slug }))) await plans.insertMany(PLAN_SEED.filter((t) => t.programSlug === p.slug).map((t) => ({ ...t, _id: newId() })));
+    }
+    await meta.updateOne({ _id: "seed" }, { $set: { version: 3 } });
   }
 
   // Bootstrap the first admin from env (only when no admin exists yet).
