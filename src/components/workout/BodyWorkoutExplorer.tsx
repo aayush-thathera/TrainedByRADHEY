@@ -50,7 +50,7 @@ const FROM_MUSCLE: Record<MuscleId, BodyPartId> = {
   traps: "traps",
 };
 
-const REGIONS = ["Upper body", "Lower body", "Additional"];
+const REGIONS = ["Upper body", "Lower body", "Additional", "Yoga & running"];
 const chip = "border px-3.5 py-2 text-[0.7rem] font-bold uppercase tracking-[0.14em] transition-colors";
 
 export function BodyWorkoutExplorer({ parts, initial }: { parts: PartCard[]; initial: BodyPartId }) {

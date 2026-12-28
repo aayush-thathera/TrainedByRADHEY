@@ -1,4 +1,4 @@
-export type AthleteKind = "physique" | "overhead" | "sprint" | "hybrid" | "jump" | "deadlift";
+export type AthleteKind = "physique" | "overhead" | "sprint" | "hybrid" | "jump" | "deadlift" | "yoga" | "marathon";
 export type ProgramCategory = "youth" | "adult";
 export type Duration = 1 | 3 | 6 | 12;
 export const DURATIONS: Duration[] = [1, 3, 6, 12];

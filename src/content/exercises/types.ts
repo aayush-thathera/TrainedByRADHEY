@@ -15,15 +15,17 @@ export type BodyPartId =
   | "glutes"
   | "calves"
   | "full-body"
-  | "traps";
+  | "traps"
+  | "yoga"
+  | "marathon";
 
 export type Difficulty = "Beginner" | "Intermediate" | "Advanced";
-export type Category = "Compound" | "Isolation";
+export type Category = "Compound" | "Isolation" | "Yoga" | "Running";
 
 export interface BodyPart {
   id: BodyPartId;
   name: string;
-  region: "Upper body" | "Lower body" | "Additional";
+  region: "Upper body" | "Lower body" | "Additional" | "Yoga & running";
   /** Anatomical muscles in the group. */
   muscles: string;
   summary: string;

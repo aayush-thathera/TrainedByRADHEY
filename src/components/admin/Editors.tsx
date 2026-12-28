@@ -70,7 +70,7 @@ const PROGRAM_FIELDS: FieldDef[] = [
   { kind: "list", name: "safety", label: "Safety notes" },
   { kind: "objects", name: "faqs", label: "FAQs", itemLabel: "FAQ", fields: qa },
   { kind: "section", title: "WhatsApp & SEO" },
-  { kind: "textarea", name: "whatsappMessage", label: "WhatsApp prefilled message", rows: 2 },
+  { kind: "textarea", name: "whatsappMessage", label: "WhatsApp prefilled message", rows: 8 },
   { kind: "text", name: "seoTitle", label: "SEO title" },
   { kind: "textarea", name: "seoDescription", label: "Meta description", rows: 2 },
 ];
