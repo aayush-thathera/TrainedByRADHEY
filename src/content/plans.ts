@@ -1,14 +1,34 @@
 /**
  * Seed membership tiers — three per program, each with 1 / 3 / 6 / 12-month pricing.
- * Prices are `null` (shown as ₹XXXX) until the owner sets real prices in Admin › Pricing.
+ * Prices were set by the owner on 1 Jan 2027. Change them here, or in Admin › Pricing once a database is connected.
  */
-import type { PlanTier } from "@/lib/types";
+import type { PlanPrices, PlanTier } from "@/lib/types";
 
 type TierSeed = Omit<PlanTier, "_id" | "programSlug" | "order" | "prices">;
-const NO_PRICE = { m1: null, m3: null, m6: null, m12: null };
+
+/** Total price in INR for the whole duration, by tier (first, second, third). */
+const TIER_PRICES: PlanPrices[] = [
+  { m1: 1999, m3: 4999, m6: 9999, m12: 19999 },
+  { m1: 2999, m3: 7999, m6: 16999, m12: 29999 },
+  { m1: 4999, m3: 13499, m6: 24999, m12: 49999 },
+];
+
+/** Programs that cost more: this amount is added to every price. "weight-lifting" is the powerlifting program. */
+const EXTRA_PRICE: Record<string, number> = {
+  "weight-lifting": 1000,
+  "hyrox-training": 1000,
+  "personal-training": 1000,
+};
+
+function pricesFor(programSlug: string, tier: number): PlanPrices {
+  const base = TIER_PRICES[tier];
+  const extra = EXTRA_PRICE[programSlug] ?? 0;
+  const add = (n: number | null) => (n === null ? null : n + extra);
+  return { m1: add(base.m1), m3: add(base.m3), m6: add(base.m6), m12: add(base.m12) };
+}
 
 function tiers(programSlug: string, list: TierSeed[]): Omit<PlanTier, "_id">[] {
-  return list.map((t, i) => ({ ...t, programSlug, order: i, prices: { ...NO_PRICE } }));
+  return list.map((t, i) => ({ ...t, programSlug, order: i, prices: pricesFor(programSlug, i) }));
 }
 
 export const PLAN_SEED: Omit<PlanTier, "_id">[] = [

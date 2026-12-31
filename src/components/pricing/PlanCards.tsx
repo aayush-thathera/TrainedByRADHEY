@@ -129,7 +129,7 @@ export function PlanCards({
 
               <div className="mt-auto space-y-3 pt-8">
                 {priced && razorpay && <BuyButton planId={p._id} months={months} label={`Buy · ${formatINR(price)}`} />}
-                <WhatsAppButton message={planMessage(programName, p.name, months)} variant={priced && razorpay ? "ghost" : "primary"} className="w-full">
+                <WhatsAppButton message={planMessage(programName, p.name, months, price)} variant={priced && razorpay ? "ghost" : "primary"} className="w-full">
                   Enquire on WhatsApp
                 </WhatsAppButton>
                 <Link

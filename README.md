@@ -37,7 +37,7 @@ The admin **Overview → Launch checklist** tracks these.
 | What | Where |
 |---|---|
 | **WhatsApp number** | `WHATSAPP_NUMBER` in `src/config/site.ts`, or **Admin › Site settings** (admin value wins). Digits only incl. country code, e.g. `919876543210`. |
-| **Prices** | **Admin › Pricing plans**. Every program has 3 tiers × 1/3/6/12-month prices. Empty = shows `₹XXXX` and routes to WhatsApp. The database currently holds **demo prices** (`npm run demo-prices`; undo with `npm run demo-prices -- --clear`) — replace them with real prices before launch. |
+| **Prices** | Owner's real prices: `TIER_PRICES` and `EXTRA_PRICE` in `src/content/plans.ts` (used while no database is connected). With a database, edit them in **Admin › Pricing plans**. An empty price shows `₹XXXX` and routes to WhatsApp. |
 | **Trainer profile** | **Admin › Trainer** — name, photo, bio, real qualifications/certifications/achievements only. |
 | **Contact & socials** | **Admin › Site settings**. |
 | **Brand name** | Admin › Site settings (and `BRAND` in `src/config/site.ts` for metadata defaults). |
