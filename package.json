@@ -8,8 +8,7 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "create-admin": "node --env-file-if-exists=.env.local scripts/create-admin.mjs",
-    "demo-prices": "node --env-file-if-exists=.env.local scripts/demo-prices.mjs"
+    "create-admin": "node --env-file-if-exists=.env.local scripts/create-admin.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.8.2",
