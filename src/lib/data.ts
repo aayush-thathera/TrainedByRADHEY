@@ -31,7 +31,7 @@ async function runSeed() {
     await db
       .collection<Trainer>("trainer")
       .updateOne({ _id: "trainer" }, { $setOnInsert: { ...TRAINER_SEED, updatedAt: ts } }, { upsert: true });
-    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 4 } }, { upsert: true });
+    await meta.updateOne({ _id: "seed" }, { $set: { at: ts, version: 5 } }, { upsert: true });
   } else if ((done.version ?? 1) < 2) {
     // v2: BEASTFORGE → TrainedByRADHEY, animals → athletes (only replaces untouched defaults)
     const settings = db.collection<SiteSettings>("settings");
@@ -55,6 +55,13 @@ async function runSeed() {
       if (!(await plans.countDocuments({ programSlug: p.slug }))) await plans.insertMany(PLAN_SEED.filter((t) => t.programSlug === p.slug).map((t) => ({ ...t, _id: newId() })));
     }
     await meta.updateOne({ _id: "seed" }, { $set: { version: 4 } });
+  }
+
+  if (done && (done.version ?? 1) < 5) {
+    // v5: the owner's real prices replace the demo prices
+    const plans = db.collection<PlanTier>("plans");
+    for (const t of PLAN_SEED) await plans.updateOne({ programSlug: t.programSlug, order: t.order }, { $set: { prices: t.prices } });
+    await meta.updateOne({ _id: "seed" }, { $set: { version: 5 } });
   }
 
   // Bootstrap the first admin from env (only when no admin exists yet).
